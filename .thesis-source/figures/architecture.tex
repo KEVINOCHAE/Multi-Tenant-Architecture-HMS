@@ -1,0 +1,27 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  font=\footnotesize,
+  node distance=4mm,
+  layer/.style={draw, rounded corners=2mm, thick, align=center,
+    text width=0.82\textwidth, minimum height=9mm, inner sep=4pt},
+  flow/.style={-{Latex[length=2mm]}, thick}
+]
+\node[layer,fill=gray!8] (users) {\textbf{1. USERS AND CLIENTS}\\Patients; clinicians and nurses; facility administrators; parent-authority administrators};
+\node[layer,below=of users,fill=blue!5] (api) {\textbf{2. API GATEWAY AND AUTHENTICATION}\\REST endpoints; HTTPS; token/session validation; request validation; rate limiting};
+\node[layer,below=of api,fill=orange!13,line width=1.1pt] (policy) {\textbf{3. SERVER-SIDE POLICY ENFORCEMENT}\\Resolve trusted identity and tenant context; check parent/facility scope; apply RBAC and resource-level permissions\\A client-supplied tenant identifier is never accepted as proof of authorization};
+\node[layer,below=of policy,fill=violet!8] (agent) {\textbf{4. AI-AGENT ORCHESTRATION (OPTIONAL REQUEST PATH)}\\Interpret supported requests and select only allowlisted tools; preserve authenticated context; no direct database access and no authority to grant permissions};
+\node[layer,below=of agent,fill=blue!7] (services) {\textbf{5. PROTECTED APPLICATION AND DOMAIN SERVICES}\\Tenant/facility management; synthetic healthcare records; selected HMS workflows; deterministic simulated triage\\Every direct API operation and every AI tool call is independently authorized and its arguments validated};
+\node[layer,below=of services,fill=green!8] (data) {\textbf{6. TENANT-AWARE DATA LAYER}\\PostgreSQL; tenant- and facility-scoped queries; relational integrity constraints; database Row-Level Security only if implemented};
+\node[layer,below=of data,fill=gray!12] (audit) {\textbf{7. AUDIT AND OPERATIONS}\\Record relevant access decisions and tool outcomes; monitoring; backup and recovery; exclude secrets and unnecessary patient content from logs};
+\draw[flow] (users)--(api);
+\draw[flow] (api)--(policy);
+\draw[flow] (policy)--(agent);
+\draw[flow] (agent)--(services);
+\draw[flow] (services)--(data);
+\draw[flow] (data)--(audit);
+\node[draw,rounded corners=1mm,fill=yellow!12,text width=0.82\textwidth,align=center,below=4mm of audit,inner sep=4pt] (boundary) {\textbf{Clinical and research boundary:} triage uses synthetic inputs and deterministic rules only. The agent may explain an authorized stored result but does not diagnose, prescribe, or independently assign a triage category.};
+\end{tikzpicture}
+\caption{Proposed secure multi-tenant architecture. All protected operations pass through server-side authorization before tenant data are accessed.}
+\label{fig:secure-architecture}
+\end{figure}

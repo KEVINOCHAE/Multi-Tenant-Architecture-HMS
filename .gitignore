@@ -1,0 +1,11 @@
+.env
+.pytest_cache/
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+instance/
+.coverage
+htmlcov/
+migrations/__pycache__/
+migrations/versions/__pycache__/

@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=10mm and 13mm,
+entity/.style={draw,rounded corners,thick,align=left,text width=3.4cm,minimum height=14mm,inner sep=4pt},
+rel/.style={-{Latex},thick}]
+\node[entity,fill=blue!8] (tenant) {\textbf{TENANT}\\tenant\_id (PK)\\name, type, status};
+\node[entity,fill=blue!8,right=of tenant] (org) {\textbf{ORGANISATION / FACILITY}\\org\_id (PK)\\tenant\_id (FK)\\parent\_org\_id (FK)};
+\node[entity,fill=green!8,below=of tenant] (user) {\textbf{USER}\\user\_id (PK)\\status};
+\node[entity,fill=green!8,right=of user] (membership) {\textbf{MEMBERSHIP}\\membership\_id (PK)\\user\_id, tenant\_id\\org\_id, role\_id};
+\node[entity,fill=orange!10,below=of membership] (record) {\textbf{HEALTHCARE RECORD}\\record\_id (PK)\\tenant\_id (FK)\\org\_id (FK), synthetic data};
+\node[entity,fill=orange!10,left=of record] (triage) {\textbf{TRIAGE ASSESSMENT}\\assessment\_id (PK)\\tenant\_id (FK)\\record\_id (FK), category};
+\node[entity,fill=gray!12,below=of record] (audit) {\textbf{AUDIT EVENT}\\event\_id (PK)\\actor, tenant, action\\resource, outcome, time};
+\draw[rel] (tenant)--(org);\draw[rel] (tenant)--(membership);\draw[rel] (user)--(membership);\draw[rel] (org)--(membership);\draw[rel] (org)--(record);\draw[rel] (tenant) |- (record);\draw[rel] (record)--(triage);\draw[rel] (tenant) |- (triage);\draw[rel] (record)--(audit);
+\end{tikzpicture}
+\caption{Conceptual tenant-aware data model for the focused prototype. Primary and foreign keys are indicative; the final schema will be documented from the implemented database migrations.}
+\label{fig:data-model}
+\end{figure}

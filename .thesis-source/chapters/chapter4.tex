@@ -1,0 +1,41 @@
+\chapter{Results and Discussion}
+
+\section{Introduction}
+
+This chapter is to be completed after the prototype has been implemented and the evaluation procedures in Chapter Three have been executed. It will report observed implementation and test evidence. No results, performance values, screenshots or security outcomes are asserted in this working draft. Each reported finding must be traceable to an executed test, captured output, database observation or other verifiable artefact.
+
+\section{Prototype Implementation and Test Environment}
+
+Describe the final software versions, host environment, database configuration, application structure, authentication mechanism, tenant model, policy-enforcement implementation and AI-agent integration actually used. Include a component-status table distinguishing implemented, partially implemented, tested and deferred functions. Include screenshots only where they demonstrate a specific requirement or test.
+
+\section{Functional Evaluation}
+
+Report the test identifiers, preconditions, inputs, expected outcomes, observed outcomes and status for the implemented tenant, identity, record, API and simulated-triage workflows. Separate successful cases from failures and explain corrective changes and retesting. Do not count an unimplemented function as a successful test.
+
+\section{Tenant Isolation Results}
+
+Present positive and negative tests across at least two independent tenants. Include list, search, create, retrieve-by-identifier and update operations where implemented. Report whether requests with missing, altered or mismatched tenant context were rejected. Explain any exceptions and residual limitations.
+
+\section{Hierarchical Authorisation Results}
+
+Report the role-and-scope test matrix for parent-authority administrators, facility administrators, clinical users, patient users and independent private-tenant users, as implemented. Distinguish permitted administrative or aggregate access from access to individual patient-level records. Include both allow and deny evidence.
+
+\section{AI-Agent Tool Security Results}
+
+Report supported user scenarios and tool invocations. Evaluate whether each invocation preserved the requesting identity and tenant context and whether application services independently checked role, scope, resource and arguments. Include malformed-argument, unauthorised-tool, cross-tenant and prompt-injection-style test cases where executed. Discuss the limits of the test set; do not equate passing selected tests with proof against all agent attacks.
+
+\section{Simulated Triage Workflow Results}
+
+Report the deterministic rule test cases, expected categories, observed categories, invalid-input handling, persistence and tenant-scoped retrieval. Explicitly state that the results concern software behaviour and do not establish clinical sensitivity, specificity, diagnostic accuracy or patient-safety validity.
+
+\section{Performance, Reliability and Auditability Results}
+
+Document the hardware/software environment, database state, request mix, sample size, concurrency, repetition count and measurement method. Present only measurements actually collected. Report error handling, repeated-request behaviour and audit-event coverage. Interpret measurements in the context of the prototype rather than extrapolating to production-scale deployments.
+
+\section{Discussion Against Research Questions}
+
+Discuss each research question in turn using the evidence reported above. Explain which architectural properties were demonstrated, which were only partially demonstrated and which could not be evaluated. Relate the findings to the literature reviewed in Chapter Two and discuss design trade-offs, residual risks and limitations.
+
+\section{Chapter Summary}
+
+Summarise the principal implementation and evaluation findings after the evidence has been collected. This section must be updated after testing and must not remain as a prospective description in the submitted final thesis.

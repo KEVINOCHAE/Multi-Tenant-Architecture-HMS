@@ -1,0 +1,129 @@
+\chapter{Appendices}
+
+\section{Appendix A: Glossary and Terms}
+
+\begin{description}[style=nextline,leftmargin=0pt,labelwidth=0pt,itemsep=0.55em]
+  \item[\textbf{AI Agent} --] A software component that interprets a task or request and may select and invoke defined tools to obtain information or perform an authorised operation. In this study, the agent is constrained by application-level authorisation and does not independently determine access rights.
+  \item[\textbf{AI-Agent Tool Authorisation} --] Server-side validation that determines whether a tool operation proposed by an AI agent is permitted for the authenticated user, tenant context and organisational scope.
+  \item[\textbf{API-First Architecture} --] A software development approach in which application programming interfaces are designed before implementing application components, promoting modularity, interoperability and maintainability.
+  \item[\textbf{Healthcare Decision Support} --] Computer-based functionality that assists healthcare professionals by providing information and recommendations to support clinical decision-making.
+  \item[\textbf{Hierarchical Role-Based Access Control} --] An authorisation approach that evaluates a user’s assigned role together with organisational relationships and scope, such as parent authority, facility and tenant membership.
+  \item[\textbf{Multi-Tenant Architecture} --] A software architecture that allows multiple independent organisations (tenants) to share a common software application while maintaining logical separation and security of organisational data.
+  \item[\textbf{RESTful API} --] A web service that follows the principles of Representational State Transfer (REST) to facilitate communication between software applications using standard HTTP methods.
+  \item[\textbf{Simulated Triage Risk Model} --] A deterministic demonstration mechanism that classifies synthetic inputs into predefined Low, Medium or High categories. It is not clinically validated and is not intended for real patient care.
+  \item[\textbf{Tenant} --] An independent healthcare organisation using a shared software platform while maintaining isolated access to its own data and resources.
+  \item[\textbf{Tenant Context} --] The validated organisational context associated with an authenticated request and used by application services to scope access to tenant-owned resources.
+\end{description}
+
+\section{Appendix B: Abbreviations}
+
+\begin{longtable}{p{3.2cm}p{11.2cm}}
+\textbf{Abbreviation} & \textbf{Full form} \\
+\hline
+AI & Artificial Intelligence \\
+API & Application Programming Interface \\
+CDSS & Clinical Decision Support System \\
+CRUD & Create, Read, Update and Delete \\
+DBMS & Database Management System \\
+DSR & Design Science Research \\
+EHR & Electronic Health Record \\
+ERD & Entity Relationship Diagram \\
+FHIR & Fast Healthcare Interoperability Resources \\
+HIS & Hospital Information System \\
+HTTP & Hypertext Transfer Protocol \\
+JSON & JavaScript Object Notation \\
+ML & Machine Learning \\
+NKU & Nankai University \\
+ORM & Object Relational Mapping \\
+RBAC & Role-Based Access Control \\
+REST & Representational State Transfer \\
+SaaS & Software as a Service \\
+SQL & Structured Query Language \\
+UI & User Interface \\
+UUID & Universally Unique Identifier \\
+\end{longtable}
+
+\section{Appendix C: Key Code Implementation}
+
+This appendix presents concise illustrative Python excerpts showing how selected security and workflow controls may be implemented. They are included to clarify the proposed implementation approach. Before submission of the final thesis, each excerpt should be reconciled with the actual source code used in the evaluated prototype; these examples must not be represented as evidence that an unimplemented feature has been completed.
+
+\subsection{Tenant Context Validation}
+
+The tenant context must be obtained from the authenticated server-side identity and validated against the user's organisational membership. A client-supplied tenant identifier is not, by itself, proof of access.
+
+\begin{verbatim}
+def resolve_tenant_context(user, requested_tenant_id, membership_repo):
+    membership = membership_repo.find_membership(
+        user_id=user.id,
+        tenant_id=requested_tenant_id,
+        active=True,
+    )
+    if membership is None:
+        raise PermissionError("No authorised tenant membership")
+    return {
+        "tenant_id": membership.tenant_id,
+        "facility_id": membership.facility_id,
+        "role": membership.role,
+    }
+\end{verbatim}
+
+\subsection{Authorisation Before Data Access}
+
+The following pattern illustrates the requirement to check both the requested operation and the validated organisational context before retrieving a protected record.
+
+\begin{verbatim}
+def get_patient_record(patient_id, user, tenant_context, repository):
+    if not policy_allows(user, "patient:read", tenant_context):
+        raise PermissionError("Operation not permitted")
+
+    record = repository.find_by_id_and_tenant(
+        patient_id=patient_id,
+        tenant_id=tenant_context["tenant_id"],
+    )
+    if record is None:
+        raise LookupError("Record not found")
+    return record
+\end{verbatim}
+
+\subsection{Controlled AI-Agent Tool Invocation}
+
+An AI agent may propose a tool call, but the application must validate the user's identity, tenant context and permission before executing it. The language model is not the authorisation boundary.
+
+\begin{verbatim}
+def invoke_agent_tool(tool_name, arguments, user, tenant_context):
+    permission = TOOL_PERMISSION_MAP.get(tool_name)
+    if permission is None:
+        raise PermissionError("Unknown or disabled tool")
+
+    if not policy_allows(user, permission, tenant_context):
+        audit_denied_tool_call(user, tool_name, tenant_context)
+        raise PermissionError("Tool invocation not authorised")
+
+    result = registered_tools[tool_name](
+        arguments=arguments,
+        user=user,
+        tenant_context=tenant_context,
+    )
+    audit_successful_tool_call(user, tool_name, tenant_context)
+    return result
+\end{verbatim}
+
+\subsection{Deterministic Simulated Triage}
+
+The triage module is a supporting demonstration. The following simplified example returns predefined categories and does not constitute a clinically validated decision rule.
+
+\begin{verbatim}
+def classify_simulated_risk(score):
+    if not isinstance(score, (int, float)):
+        raise ValueError("Score must be numeric")
+    if score < 0 or score > 100:
+        raise ValueError("Score must be between 0 and 100")
+
+    if score < 35:
+        return "Low"
+    if score < 70:
+        return "Medium"
+    return "High"
+\end{verbatim}
+
+The thresholds above are illustrative software-test values only. They are not clinical thresholds and must not be used for patient-care decisions. All code examples in this appendix are illustrative until reconciled with the final implemented source code.

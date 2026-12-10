@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 5mm,
+  stage/.style={draw,rounded corners=2mm,thick,align=center,text width=0.27\textwidth,minimum height=15mm,fill=blue!6,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[stage] (problem) {\textbf{1. Problem identification}\\Healthcare multi-organisation security and workflow challenges};
+\node[stage,right=of problem] (design) {\textbf{2. Artefact design}\\Tenant model, authorization, API and agent boundaries};
+\node[stage,right=of design] (build) {\textbf{3. Development}\\Implement and integrate the focused prototype};
+\node[stage,below=of build] (demo) {\textbf{4. Demonstration}\\Execute representative user and administrative workflows};
+\node[stage,left=of demo] (evaluate) {\textbf{5. Evaluation}\\Functional, isolation, authorization and reliability tests};
+\node[stage,left=of evaluate] (communicate) {\textbf{6. Communication}\\Report evidence, contributions and limitations};
+\draw[arr] (problem)--(design);\draw[arr] (design)--(build);\draw[arr] (build)--(demo);\draw[arr] (demo)--(evaluate);\draw[arr] (evaluate)--(communicate);
+\draw[arr,dashed] (evaluate.south) -- ++(0,-5mm) -| node[pos=.25,below,font=\scriptsize]{findings inform refinement} (design.south);
+\end{tikzpicture}
+\caption{Design Science Research and evaluation framework adapted for this study.}
+\label{fig:dsr-framework}
+\end{figure}

@@ -1,0 +1,11 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=6mm,box/.style={draw,rounded corners,align=center,text width=10.5cm,minimum height=8mm},arr/.style={-{Latex},thick}]
+\node[box,fill=blue!7] (request) {Authenticated user submits a natural-language request};
+\node[box,below=of request] (agent) {AI assistant interprets intent and proposes an allow-listed tool};
+\node[box,below=of agent,fill=orange!10] (auth) {Application independently checks identity, tenant, facility, role, permission and resource};
+\node[box,below=of auth,fill=green!8] (exec) {If authorised: validate arguments and execute the narrowly scoped service};
+\node[box,below=of exec] (audit) {Return minimum necessary result and record tool outcome in audit log};
+\node[box,below=of audit,fill=red!6] (deny) {If denied: do not execute; return a safe response and record the denial};
+\draw[arr] (request)--(agent);\draw[arr] (agent)--(auth);\draw[arr] (auth)--node[right,font=\scriptsize]{allow}(exec);\draw[arr] (exec)--(audit);\draw[arr,dashed] (auth.east) -- ++(9mm,0) |- node[pos=.25,right,font=\scriptsize]{deny} (deny.east);
+\end{tikzpicture}
+\caption{Server-authorised AI-agent tool invocation workflow.}\label{fig:agent-workflow}\end{figure}

@@ -1,0 +1,17 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm,
+  box/.style={draw,rounded corners=2mm,thick,align=center,text width=0.27\textwidth,minimum height=13mm,fill=blue!6,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (input) {\textbf{Synthetic input}\\Defined observations and required fields};
+\node[box,right=of input] (validate) {\textbf{Validation}\\Check types, ranges and required values};
+\node[box,right=of validate,fill=orange!10] (rules) {\textbf{Deterministic rules}\\Apply documented if/then rules and precedence};
+\node[box,below=of rules,fill=green!8] (result) {\textbf{Simulated category}\\Low / Medium / High};
+\node[box,left=of result] (store) {\textbf{Persist assessment}\\Tenant, rule version, timestamp and synthetic record reference};
+\node[box,left=of store] (retrieve) {\textbf{Authorized retrieval}\\Application checks tenant and user scope};
+\draw[arr] (input)--(validate);\draw[arr] (validate)--(rules);\draw[arr] (rules)--(result);\draw[arr] (result)--(store);\draw[arr] (store)--(retrieve);
+\node[draw,rounded corners=1mm,fill=yellow!12,text width=0.88\textwidth,align=center,below=8mm of store,inner sep=4pt] (warning) {For software demonstration only. The categories are not clinically validated, and the component does not diagnose, prescribe or determine real-patient urgency.};
+\end{tikzpicture}
+\caption{Simulated rule-based triage workflow and tenant-scoped result retrieval.}
+\label{fig:triage-workflow}
+\end{figure}

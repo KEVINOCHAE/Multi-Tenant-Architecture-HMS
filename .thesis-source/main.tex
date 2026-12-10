@@ -1,0 +1,83 @@
+\documentclass[12pt,a4paper,oneside]{report}
+\usepackage[UTF8,fontset=fandol]{ctex}
+\usepackage{fontspec}
+\usepackage{geometry}
+\geometry{a4paper,left=2.5cm,right=2.5cm,top=2.5cm,bottom=2.5cm,headheight=15pt,headsep=0.45cm,footskip=1.0cm}
+\usepackage{setspace}\onehalfspacing
+\usepackage{graphicx,booktabs,longtable,array,tabularx}
+\usepackage{tikz}\usetikzlibrary{arrows.meta,positioning,fit,shapes.geometric,calc}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}\hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue}
+\usepackage{caption}\usepackage{enumitem}\setlist{nosep}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{makecell}
+\setcounter{secnumdepth}{3}\setcounter{tocdepth}{3}
+\renewcommand{\contentsname}{CONTENTS}
+\renewcommand{\bibname}{References}
+\renewcommand{\listtablename}{List of Tables}
+\renewcommand{\listfigurename}{List of Figures}
+\renewcommand{\chaptername}{Chapter}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0pt}
+\captionsetup{font=small,labelfont=bf}
+\titleformat{\chapter}[block]{\centering\bfseries\Large}{Chapter~\thechapter}{1em}{}
+\titlespacing*{\chapter}{0pt}{-8pt}{24pt}
+\pagestyle{fancy}\fancyhf{}\fancyhead[C]{\nouppercase{\leftmark}}\renewcommand{\headrulewidth}{0.4pt}\fancyfoot[C]{\thepage}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[C]{\nouppercase{\leftmark}}\renewcommand{\headrulewidth}{0.4pt}\fancyfoot[C]{\thepage}}
+\makeatletter
+\renewcommand{\chaptermark}[1]{\markboth{\ifnum\value{chapter}>0 Chapter~\thechapter\quad #1\else #1\fi}{}}
+\makeatother
+
+% Define the checked box
+
+
+
+\begin{document}
+% Cover page: reproduced from the predecessor's Nankai Software School layout.
+\begin{titlepage}\thispagestyle{empty}\centering
+\vspace*{0.8cm}
+\noindent\makebox[7cm][l]{中图分类号：}\makebox[7cm][r]{学校代码：10055}\\[0.35cm]
+\noindent\makebox[7cm][l]{UDC：}\makebox[7cm][r]{密级：公开}\\
+\vspace{1.6cm}
+{\zihao{1}\bfseries 南开大学\par}
+\vspace{0.15cm}{\zihao{1}\bfseries 硕 士 学 位 论 文\par}
+\vspace{1.2cm}
+{\zihao{3}面向人工智能代理辅助医疗管理系统的安全多租户架构设计与评估\par}
+\vspace{0.35cm}
+{\Large\bfseries Design and Evaluation of a Secure Multi-Tenant Architecture for\\[0.15cm] AI-Agent-Assisted Healthcare Management Systems\par}
+\vfill
+\renewcommand{\arraystretch}{1.7}
+\setlength{\tabcolsep}{0pt}\footnotesize
+\begin{tabular}{@{}p{2.5cm}p{5.0cm}@{\hspace{0.2cm}}p{2.5cm}p{4.3cm}@{}}
+论文作者 & \underline{\makebox[4.9cm][c]{\fontsize{8}{9}\selectfont\textbf{OCHAYE KEVIN ODHIAMBO}}} & 指导教师 & \underline{\makebox[4.1cm][c]{楚义芳 副教授}}\\
+申请学位 & \underline{\makebox[4.9cm][c]{工学硕士}} & 培养单位 & \underline{\makebox[4.1cm][c]{软件学院}}\\
+学科专业 & \underline{\makebox[4.9cm][c]{软件工程}} & 研究方向 & \underline{\makebox[4.1cm][c]{系统架构与信息安全}}\\
+答辩委员会主席 & \underline{\makebox[4.9cm][c]{宫云战}} & 评阅人 & \underline{\makebox[4.1cm][c]{朱献忠教授}}
+\end{tabular}\par
+\vspace{0.9cm}
+{\zihao{3}南开大学研究生院\par}
+\vspace{0.35cm}{\zihao{3}二〇二七年六月\par}
+\end{titlepage}
+\normalsize
+
+\pagenumbering{roman}
+\input{frontmatter/authorization}
+\input{frontmatter/originality}
+\input{frontmatter/chinese_abstract}
+\input{frontmatter/abstract}
+\tableofcontents
+\listoftables
+\listoffigures
+\clearpage
+\clearpage\pagenumbering{arabic}
+\input{chapters/chapter1}
+\input{chapters/chapter2}
+\input{chapters/chapter3}
+\input{chapters/chapter4}
+\input{chapters/chapter5}
+\input{chapters/chapter6}
+\bibliographystyle{plain}\input{references}
+\input{frontmatter/acknowledgements}
+\input{frontmatter/cv}
+\end{document}

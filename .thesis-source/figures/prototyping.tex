@@ -1,0 +1,16 @@
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[node distance=7mm,
+  box/.style={draw,rounded corners=2mm,thick,align=center,text width=0.72\textwidth,minimum height=9mm,fill=blue!6,inner sep=4pt},
+  arr/.style={-{Latex[length=2mm]},thick}]
+\node[box] (req) {Requirements and acceptance criteria};
+\node[box,below=of req] (design) {Architecture, API and database design};
+\node[box,below=of design] (implement) {Incremental implementation and integration};
+\node[box,below=of implement] (test) {Functional and security-focused testing};
+\node[box,below=of test,fill=green!8] (refine) {Refinement, regression testing and evidence recording};
+\draw[arr] (req)--(design);\draw[arr] (design)--(implement);\draw[arr] (implement)--(test);\draw[arr] (test)--(refine);
+\draw[arr,dashed] (refine.east) -- ++(12mm,0) |- node[pos=.25,right,font=\scriptsize,align=left]{feedback for\\next iteration} (design.east);
+\end{tikzpicture}
+\caption{Iterative prototyping cycle used within the Design Science Research process.}
+\label{fig:iterative-prototyping}
+\end{figure}

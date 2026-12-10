@@ -1,0 +1,647 @@
+\chapter{Research Methodology}
+
+\section{Introduction}
+
+This chapter presents the methodology that will guide the design, development and evaluation of the secure multi-tenant architecture for AI-agent-assisted healthcare management systems. It describes the research design, research approach, system de- velopment methodology, system requirements and technical procedures planned for the artefact. Implementation and test outcomes will be reported only after they have been produced and documented. The study will adopt Design Science Research (DSR) as its methodological frame- work, which is appropriate for research involving the design and evaluation of a soft- ware artefact intended to address a defined problem. An iterative prototyping approach guided the development of the proposed system, allowing its architectural components to be developed, integrated, tested, and refined incrementally. The prototype scope will focus on secure multi-tenant software architecture, hi- erarchical organizational access control, RESTful API integration, tenant-aware data management, controlled AI-agent orchestration and a supporting simulated rule-based triage workflow. The system will demonstrate how multiple healthcare organizations can access a shared application environment while maintaining logical separation of their respective data and permissions. The triage component will be specified as a deterministic mechanism for assigning simulated Low, Medium, or High risk classifications using predefined rules and syn- thetic inputs. It is intended to demonstrate integration of a decision-support component rather than to function as a clinically validated diagnostic or treatment system. This chapter documents the requirements, architecture, database design, API de- sign, technology stack, implementation strategy, evaluation procedures, and ethical con- siderations. The evaluation framework distinguishes technical feasibility from clinical validity; results are to be reported only where supported by implementation records and
+
+
+test evidence.
+
+
+\section{Research Design}
+
+This study will employ a design-and-development research design guided by De- sign Science Research (DSR). The design will focus on developing and evaluating a software artefact that addresses secure multi-tenancy, hierarchical organizational au- thorization and controlled AI-agent-assisted workflows \cite{ref39,ref68}. The research framework will address the problem through systematic requirements identification, architecture design, prototype development and evaluation against pre- defined criteria. The artefact will demonstrate how hierarchical tenant management, protected RESTful APIs, tenant-aware data storage and controlled AI-agent tools can operate within one software system. The research process will be structured around the following stages \cite{ref9,ref53,ref65}: 1. Problem and Requirements Analysis: Identify the architectural and func- tional requirements associated with multi-tenancy, API integration, data man- agement, and simulated triage processing. 2. Architecture and Database Design: Develop the proposed system archi- tecture, tenant-isolation mechanisms, RESTful API structure, and relational database schema. 3. Prototype Development: Implement the core system components using the selected technology stack and an iterative development approach. The design- science framing emphasizes a relevant problem, an explicit artefact, evaluation, and communication of the contribution rather than software construction alone \cite{ref23,ref26,ref51}. 4. System Integration: Integrate the API layer, tenant-aware data access, rela- tional database, and simulated triage module. 5. Prototype Evaluation: Assess the prototype using functional tests and se- lected non-functional evaluation criteria, including tenant isolation, API per- formance, security controls, and reliability \cite{ref2,ref5,ref36}. The evaluation framework will examine the technical feasibility of the proposed architecture and the extent to which the prototype satisfies its specified requirements.
+
+
+It will not attempt to establish clinical accuracy of the simulated triage classifications.
+
+
+Figure~\ref{fig:dsr-framework} summarizes the planned research process and its evidence-based evaluation sequence.
+
+
+\section{Research Approach}
+
+The study will adopt a design-oriented research approach combining system de- sign, prototype development and technical evaluation. The principal research output will be a software artefact demonstrating secure multi-tenancy, hierarchical access con- trol and controlled AI-agent integration in a healthcare management context. The design stage will translate the research objectives into architectural require- ments and system specifications. These will include tenant identification, tenant-aware authorization, relational data management, RESTful API communication, input valida- tion, and rule-based triage processing. The development stage will involve implementing the core components as modular software units. These components will be integrated incrementally so that their individ- ual functions and interactions can be tested before the complete prototype is evaluated. The evaluation stage will use predefined test scenarios and measurable technical criteria. Functional testing will establish whether the implemented components behave according to their specifications. Additional tests will examine tenant isolation, API response times, request handling, and the consistency of simulated triage outputs. Quantitative observations, such as response times and successful request rates, may be recorded under documented test conditions. Qualitative observations may be used to describe architectural maintainability and implementation limitations. Usability as- sessment will be undertaken only if a suitable interface and an appropriate assessment procedure are included in the completed prototype. The research approach therefore emphasized the design and technical evaluation of the proposed software architecture. Any conclusions are limited to the prototype and the conditions under which it is evaluated.
+
+
+\section{System Development Methodology}
+
+The study will use an iterative prototyping methodology within the broader De- sign Science Research process. Design Science Research will guide the creation and evaluation of the research artefact, while iterative development will provide a practical means of implementing and refining its software components \cite{ref6,ref53,ref65}. The development process will be organized into the following stages. Figure 3.2 summarizes the iterative cycle of design, implementation, testing and refinement.
+
+
+\input{figures/prototyping}
+
+\subsection{Requirements Analysis}
+
+The initial stage will identify and document the functional and non-functional re- quirements of the proposed system. Particular attention will be given to tenant manage- ment, authentication and authorization, tenant-aware data access, RESTful API opera- tions, relational data storage, and simulated triage processing \cite{ref31,ref32}.
+
+
+\subsection{System Design}
+
+The design stage will define the system architecture, component responsibilities, API endpoints, database entities, and data relationships. Tenant identification and data- isolation mechanisms will be considered throughout the design to ensure that requests are processed within the appropriate organizational context.
+
+
+\subsection{Prototype Implementation}
+
+The core components will be implemented using the selected technology stack. Development will prioritize the API layer, tenant management, synthetic healthcare records, relational database integration and simulated triage functionality. Supporting interface components will be scoped to the minimum functionality needed to demon- strate and test the system.
+
+
+\subsection{System Integration}
+
+The implemented components will be integrated into a unified prototype. This stage will connect the RESTful API layer with the application logic and database, and incorporate the simulated triage module into the request-processing workflow.
+
+
+\subsection{Testing and Evaluation}
+
+Testing will examine whether the integrated components satisfy the specified re- quirements. Test scenarios will cover valid and invalid requests, tenant-specific data access, authentication and authorization, triage rule execution and API response han- dling. Selected non-functional properties will be included in the evaluation plan.
+
+
+\subsection{Refinement}
+
+Findings from testing will be used to identify implementation defects, design weak- nesses, and areas requiring improvement. Where necessary, the relevant components
+
+
+will be revised and tested again. The iterative process will be bounded by the available research scope and the evidence required for evaluation.
+
+
+Design Science Research and Evaluation Framework Traceability from problem identification through artifact design, demonstration and evidence-based evaluation
+
+
+1. PROBLEM \& REQUIREMENTS Healthcare workflows multi-organization context security and privacy requirements
+
+
+2. ARCHITECTURE DESIGN Tenant model identity/RBAC REST services AI-agent controls data model
+
+
+3. ARTIFACT IMPLEMENTATION Build selected services integrate controlled agent tools implement simulated triage
+
+
+4. DEMONSTRATION Execute representative patient, clinician and administrator workflows
+
+
+5. EVALUATION Functional tests isolation tests authorization tests agent safety tests performance tests
+
+
+6. COMMUNICATION Discuss findings limitations contributions recommendations
+
+
+Evidence is collected from executed tests and documented observations; no outcomes are assumed in the proposal.
+
+
+\input{figures/dsr_framework}
+
+
+\section{System Requirements}
+
+The system requirements define the capabilities and quality attributes expected of the proposed prototype. They are derived from the research objectives and provide the basis for architecture design, implementation planning and evaluation. The requirements distinguish functional behaviour from quality attributes and security constraints. They describe intended capabilities; they are not evidence that a function has already been implemented or verified.
+
+\subsection{Functional Requirements}
+
+The functional requirements identify the operations that the prototype is expected to support. The healthcare records used to demonstrate these operations will be synthetic.
+
+\begin{longtable}{p{0.9cm}p{3.0cm}p{10.7cm}}
+\caption{Functional Requirements of the Proposed Prototype}\label{tab:functional-requirements}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Description}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Description}\\
+\midrule
+\endhead
+FR1 & Tenant management & The system shall identify and manage healthcare organizations using the shared application environment.\\
+FR2 & Tenant data isolation & The system shall restrict access to organizational records according to the tenant context authorized for the authenticated user.\\
+FR3 & RESTful API access & The system shall expose defined API endpoints for supported operations using appropriate HTTP methods, request formats and response codes.\\
+FR4 & Healthcare record management & The system shall support creation, retrieval and management of the minimum synthetic healthcare records required to demonstrate the architecture.\\
+FR5 & Triage input processing & The system shall accept and validate the inputs required by the simulated rule-based triage component.\\
+FR6 & Risk classification & The system shall apply predefined rules to assign a simulated Low, Medium or High category to valid triage inputs.\\
+FR7 & Request validation and error handling & The system shall validate incoming requests and return appropriate responses for malformed, unauthenticated, unauthorized or unavailable resources.\\
+FR8 & Triage assessment persistence and retrieval & The system shall persist simulated triage assessments in PostgreSQL and permit authorized retrieval while enforcing tenant-specific access controls \cite{ref13,ref15,ref52}.\\
+FR9 & Hierarchical organizational authorization & The system shall enforce role permissions together with tenant, parent-organization and facility scope for protected operations.\\
+FR10 & Controlled AI-agent tool integration & The system shall expose bounded application tools and validate each tool invocation using the authenticated user's identity, tenant context and permissions.\\
+FR11 & Agent workflow auditability & The system shall record relevant agent tool operations and authorization outcomes where audit functionality is implemented.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Non-Functional Requirements}
+
+The non-functional requirements specify selected quality attributes of the proposed architecture and prototype. They will be assessed only to the extent supported by the implemented system and documented evaluation procedures.
+
+\begin{longtable}{p{0.9cm}p{3.0cm}p{10.7cm}}
+\caption{Non-Functional Requirements of the Proposed Prototype}\label{tab:nonfunctional-requirements}\\
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Description}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{ID} & \textbf{Requirement} & \textbf{Description}\\
+\midrule
+\endhead
+NFR1 & Security & The prototype shall implement appropriate authentication, authorization, input validation and protected access to resources.\\
+NFR2 & Tenant isolation & Data-access operations shall enforce tenant-specific restrictions, including protection against unauthorized cross-tenant access.\\
+NFR3 & Performance & API response times shall be measured under documented test conditions for selected representative operations.\\
+NFR4 & Reliability & The prototype shall process valid requests consistently under defined test conditions and handle invalid requests appropriately.\\
+NFR5 & Maintainability & The system shall use modular components and clear separation of responsibilities to support testing and future modification.\\
+NFR6 & Scalability & The architecture shall demonstrate support for multiple tenants in a shared application environment. Broader scalability claims will require additional testing.\\
+NFR7 & Usability & If a user interface is implemented, its basic consistency and ease of use may be assessed using an appropriate evaluation procedure.\\
+NFR8 & Data integrity & The database shall use appropriate keys, constraints and relationships to maintain consistency among stored records.\\
+NFR9 & Interoperability & The API shall support structured communication through HTTP and JSON for implemented operations.\\
+NFR10 & Agent security & Agent tools shall be narrowly scoped and independently authorized by application services. Agent requests shall not bypass user permissions or tenant boundaries.\\
+NFR11 & Auditability & Relevant access decisions and agent tool operations shall be traceable while avoiding unnecessary duplication of sensitive patient information.\\
+\bottomrule
+\end{longtable}
+
+\subsection{Evaluation Dimensions, Evidence and Success Criteria}
+
+The evaluation will assess the architecture against the research objectives. Success criteria are expressed as observable conditions rather than unsupported numerical targets. Any quantitative performance thresholds will be specified before testing and justified in relation to the prototype and test environment.
+
+\begin{longtable}{p{3.0cm}p{5.2cm}p{6.4cm}}
+\caption{Evaluation Dimensions, Evidence and Success Criteria}\label{tab:evaluation-criteria}\\
+\toprule
+\textbf{Dimension} & \textbf{Evidence to collect} & \textbf{Success criteria}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Dimension} & \textbf{Evidence to collect} & \textbf{Success criteria}\\
+\midrule
+\endhead
+Functional correctness & Test cases, requests, responses and persisted records for supported workflows. & Each implemented workflow produces the specified result for valid inputs and handles invalid inputs consistently.\\
+Tenant isolation & Positive and negative access tests using accounts from different tenants. & A user cannot read, modify or enumerate another tenant's protected records without an explicitly authorized sharing rule.\\
+Hierarchical authorization & Role and organization-scope test matrix, including parent-authority and facility-level accounts. & Each tested operation is permitted or denied according to the defined role and organizational scope.\\
+AI-agent tool security & Tool-call records, permission checks and cross-tenant test outcomes. & Agent tool calls are subject to the same server-side identity, tenant and permission checks as direct API requests.\\
+Triage workflow integration & Synthetic inputs, rule-execution traces and stored assessment records. & The deterministic module returns the predefined category and stores or retrieves results within the correct tenant scope.\\
+Performance and reliability & Test configuration, response-time measurements, error logs and repeated-request observations. & Measurements are reproducible under documented conditions; failures are reported without unsupported capacity or latency claims.\\
+\bottomrule
+\end{longtable}
+
+The requirements describe intended capabilities rather than verified outcomes. Their satisfaction will be determined through implementation and evaluation. They do not establish that the prototype is suitable for production healthcare deployment or that its simulated triage model is clinically safe.
+
+
+\section{Proposed System Architecture}
+
+The proposed architecture is organized into layers that separate user interaction, API access, identity and tenant enforcement, healthcare application services, AI-agent orchestration, supporting clinical workflow services, data persistence and deployment operations. The separation is intended to make authorization boundaries explicit and to prevent natural-language interaction or agent tool selection from bypassing application- level security controls. The presentation layer serves patients, clinicians, nurses, facility administrators and government administrators. Requests are submitted through web or mobile inter- faces and are directed to the API gateway and identity layer. This layer authenticates the requester, validates request structure and establishes the identity context used by downstream services. The multi-tenant management and security layer resolves the tenant and organiza- tional scope associated with the authenticated user. It applies role-based permissions together with facility or parent-organization relationships. The layer ensures that client- supplied identifiers cannot independently establish authority and that protected requests are checked before application operations are performed. The healthcare application-services layer contains organization and facility man- agement, user and role management, patient-record operations, appointment and con- sultation workflows, billing or reporting services where implemented, triage integra- tion and audit functions. Services expose defined interfaces and apply authorization and tenant-aware data constraints. The implementation scope will be stated explicitly so that architectural capabilities are not confused with completed prototype functions. The AI-agent orchestration layer interprets supported user requests and selects from a restricted set of application tools. It supports patient assistance, clinical infor- mation assistance and administrative assistance. The agent does not connect directly to the database and does not decide whether a user is authorized. Each proposed tool invocation is passed to the application interface, where identity, tenant context, role, organizational scope and input parameters are validated independently. The simulated triage service is a supporting clinical workflow component. It ap- plies deterministic rules to synthetic inputs and returns Low, Medium or High simulated
+
+
+categories. The agent may retrieve and explain an authorized stored assessment, but it cannot independently generate or alter a triage result. The data layer stores tenant- associated organizational, user, synthetic patient, assessment and audit information. Deployment and operational services provide application hosting, database hosting, document storage where required, AI model/API connectivity, monitoring and backup.
+
+
+Figure~\ref{fig:secure-architecture} presents the proposed architecture. It separates the direct API request path from the AI-agent orchestration path while ensuring that both are subject to the same server-side policy-enforcement point. The agent may propose a tool invocation, but the application independently checks the authenticated identity, tenant context, organizational scope, role, requested operation and input arguments before executing it. The agent has no direct database credentials and cannot grant itself or another user additional privileges. Tenant-aware data access, audit recording and operational safeguards support the protected request path.
+
+
+\input{figures/architecture}
+
+\section{Multi-Tenant Architecture Design}
+
+The multi-tenant design allows multiple healthcare organizations to use a common application while maintaining logical separation of their data and permissions. The or- ganizational model distinguishes a public-sector parent authority and its subordinate fa- cilities from independent private healthcare tenants. A shared application and relational database may be used for the prototype, with tenant-aware and facility-aware access conditions enforced by application services rather than separate physical deployments for every organization.
+
+
+\subsection{Tenant Identification and Context Management}
+
+Each tenant has a unique identifier in the system. Requests to protected endpoints will be associated with an authenticated user and the tenant context that the user is authorized to access. Where token-based authentication is implemented, the server will derive or verify the tenant context using trusted authentication information and server- side authorization rules. The system does not rely solely on a tenant identifier supplied by a client as proof
+
+
+of access rights. The server verifies that the authenticated user is authorized to operate within the requested tenant context before processing protected resources.
+
+
+\subsection{Tenant Data Isolation}
+
+Tenant isolation will be enforced at the application and database access levels. Tenant-owned records are associated with a tenant identifier, and data-access operations apply the appropriate tenant restriction. Resource identifiers alone will not be sufficient to grant access to a record belonging to another tenant. For example, a user authorized for Tenant A should be able to retrieve permitted records belonging to Tenant A but should not be able to retrieve or modify records belonging to Tenant B without explicit authorization. The same principle applies to healthcare records and any persisted triage assessments.
+
+
+\subsection{Access Control and Request Processing}
+
+Protected requests are subject to authentication and authorization checks before ap- plication operations are performed. Invalid credentials, insufficient permissions, miss- ing resources, and malformed requests are handled using appropriate HTTP responses. The implementation will apply tenant restrictions consistently across relevant API endpoints and database queries. Tenant isolation is therefore treated as a system-wide design requirement rather than as a feature implemented only in the user interface.
+
+
+\subsection{Tenant Isolation Verification}
+
+Tenant isolation will be evaluated using controlled test cases specified in the planned test design involving at least two test tenants. The test design covers autho- rized access within a tenant and attempted access to resources associated with another tenant. Both successful authorized requests and rejected unauthorized requests will be recorded. The results will be used to identify whether the prototype enforces the intended logical separation. This evaluation will provide evidence about the implemented proto- type but will not, by itself, establish that the architecture is secure under every possible deployment condition.
+
+
+\input{figures/tenant_model}
+
+\section{RESTful API Design}
+
+The prototype will expose its core functionality through a versioned RESTful API. REST principles guide the organization of resources and the use of HTTP methods. JSON is selected as the principal request and response representation to support inter- operability with web clients, testing tools, and other applications \cite{ref17,ref45}. The initial API design will focus on tenant-related operations, healthcare-record management, and simulated triage processing. The endpoint list will be refined during implementation to reflect the final data model and security requirements.
+
+
+\subsection{Proposed API Endpoints}
+
+Table~\ref{tab:api-endpoints} presents the proposed core endpoints. These endpoints describe the intended interface and do not imply that they have already been implemented. The final endpoint list will be aligned with the implemented data model and security requirements.
+
+\begin{longtable}{p{1.5cm}p{4.2cm}p{8.9cm}}
+\caption{Proposed RESTful API Endpoints}\label{tab:api-endpoints}\\
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Method} & \textbf{Endpoint} & \textbf{Purpose}\\
+\midrule
+\endhead
+GET & \texttt{/api/v1/tenants} & Retrieve tenant information permitted to the authenticated user or administrator.\\
+GET & \texttt{/api/v1/records} & Retrieve healthcare records accessible within the authorized tenant and organizational scope.\\
+POST & \texttt{/api/v1/records} & Create a synthetic healthcare record after request validation and authorization.\\
+GET & \texttt{/api/v1/records/\{id\}} & Retrieve a specific record only if the requester is authorized to access it.\\
+POST & \texttt{/api/v1/triage} & Validate synthetic triage inputs, execute the simulated rule-based model and return the resulting category.\\
+GET & \texttt{/api/v1/triage/\{id\}} & Retrieve a previously stored triage assessment within the authorized tenant and organizational scope.\\
+\bottomrule
+\end{longtable}
+
+
+\subsection{Request and Response Handling}
+
+Requests are validated before application processing. Validation includes checks for required fields, accepted data types, permitted values, and other constraints de-
+
+
+
+
+defined for each endpoint. Invalid requests are rejected with clear and consistent error responses. Successful responses use appropriate HTTP status codes. For example, 200 OK may indicate successful retrieval or processing, while 201 Created may indicate that a resource has been created. A 400 Bad Request response may be used for invalid input, 401 Unauthorized for missing or invalid authentication, 403 Forbidden for requests that are authenticated but not permitted, and 404 Not Found when a requested resource cannot be retrieved. The final implementation applies these codes consistently with the endpoint behaviour and security policy \cite{ref17,ref43}.
+
+
+\subsection{API Security and Tenant Awareness}
+
+Protected API operations apply authentication and authorization checks before ac- cessing tenant-owned resources. The tenant context is verified on the server, and re- source queries are restricted to the authorized tenant. Error responses avoid disclosing unnecessary information about resources that belong to other tenants. The API design also considers input validation, secure credential handling, and consistent error management. Authentication tokens, if used, are validated by the server, and sensitive credentials are not exposed in responses or application logs.
+
+
+\subsection{API Testing}
+
+The API test plan will use a client such as Postman. Testing will cover valid requests, invalid input, authentication failures, authorization failures, tenant-isolation scenarios, and expected response codes. Request and response examples will be docu- mented to support repeatability and evaluation.
+
+
+\section{Database Design}
+
+The prototype will use a relational database to organize tenant information, user accounts, synthetic healthcare records, and persisted triage assessments. Each triage as- sessment is associated with its tenant and, where applicable, the healthcare record from which it was initiated. PostgreSQL is proposed as the database management system be- cause it supports relational constraints, structured queries, and transactional operations. The database design emphasizes data integrity, explicit relationships, and tenant-
+
+
+aware access. Only the entities needed to demonstrate the research objectives will be included in the initial prototype.
+
+
+\subsection{Core Entities}
+
+The database design contains the following principal entities:
+
+
+• Tenant: Represents a participating organization and stores its unique identifier and basic organizational information.
+
+
+• User: Represents a system user where user authentication and role-based autho- rization are implemented. User accounts are associated with the tenant or tenants they are permitted to access, according to the final access model.
+
+
+• Healthcare Record: Stores the limited set of synthetic record attributes required to demonstrate record creation, retrieval, and tenant isolation.
+
+
+• Triage Assessment: Stores the validated synthetic input attributes, assigned sim- ulated risk category, assessment timestamp, and tenant reference. It may also ref- erence the related healthcare record when applicable. The assessment is persisted so that authorized users can retrieve it later.
+
+
+\subsection{Primary Keys and Relationships}
+
+Each principal entity has a primary key to identify its records uniquely. Tenant- owned entities include a tenant reference or another enforceable relationship to the rel- evant tenant. Foreign-key constraints will be specified where appropriate to preserve referential integrity. The relationships reflect the prototype’s limited scope. Figure 3.5 presents the proposed entities, key attributes and tenant-scoped relationships. A tenant may be associated with multiple users, healthcare records, and triage assessments. Each per- sisted triage assessment belongs to one tenant and may reference one healthcare record. Database constraints and application-level checks are designed to ensure that a linked record and assessment belong to the same tenant.
+
+
+\begin{center}\small Figure 3.5 Proposed Tenant-Aware Healthcare Data Model (Entity Relationship Diagram).\end{center}
+
+Source: Author’s own design.
+
+
+\input{figures/data_model}
+
+\subsection{Tenant-Aware Data Storage}
+
+The shared database design uses logical tenant separation. Queries for tenant- owned records and persisted triage assessments will include the applicable tenant restriction, and resource retrieval will verify both the resource identifier and the re- quester’s authorization. Assessment listing and retrieval by identifier are tenant-aware, including when an identifier is valid but belongs to another tenant. This approach is
+
+
+intended to reduce the risk of unintended cross-tenant data exposure. Database constraints and application-level checks will complement each other. The evaluation plan will include tests for cases in which a requester attempts to ac- cess a record using an identifier associated with another tenant. PostgreSQL Row-Level Security (RLS) may be evaluated as an additional defence-in-depth mechanism if it can be implemented and tested correctly. It is not assumed to be present in the prototype by default. If enabled, policies must be tested using the actual application database role and connection lifecycle; a policy that is bypassed by a privileged database role must not be described as an effective isolation control. Where appropriate, transactions will be specified to keep related database operations consistent.
+
+
+\subsection{Data Integrity and Test Data}
+
+The prototype will use synthetic test records rather than real patient records. Re- quired fields, data types, uniqueness constraints, and foreign-key relationships will be defined according to the final schema. Validation is applied before data is written to the database. The database design avoids collecting unnecessary personal or clinical informa- tion. The proposed entity relationships are shown in Figure 3.5. Test data are sufficient by design to demonstrate the architecture and evaluate its behaviour without requiring access to identifiable patient information.
+
+
+\section{Simulated Triage Risk Model}
+
+The proposed system includes a simulated triage risk model to demonstrate how a rule-based decision-support component can be integrated into a multi-tenant RESTful API architecture. The model processes predefined synthetic input attributes and assigns one of three simulated categories: Low, Medium or High. The triage component serves as a supporting module for the Software Engineering research. The principal contribution remains the architecture, API integration, tenant isolation, and evaluation of the prototype. The model will not be trained using machine- learning algorithms, and its classifications will not be presented as clinically validated assessments.
+
+
+\subsection{Purpose and Scope of the Model}
+
+The purpose of the model is to demonstrate the processing of structured input, exe- cution of predefined rules, and generation of a consistent classification through the API. It provides a concrete example of how a decision-support component can be integrated into the wider application architecture.
+
+
+The implementation will use a deterministic rule-based design approach. Given the same valid input and the same rule configuration, the model produces the same classi- fication. The model is designed for software testing and architectural demonstration rather than diagnosis, treatment decisions or real-world clinical triage.
+
+
+\subsection{Input Data}
+
+The model accepts a predefined set of synthetic input attributes. The final input schema will be defined during detailed design and documented before implementation. It will include only the attributes needed to demonstrate input validation and rule eval- uation. Each request is checked for required fields, valid data types, permitted values, and missing or inconsistent inputs. Invalid requests are rejected rather than silently assigned a risk category. The evaluation will use synthetic test cases and will not require identifiable patient information or real clinical records. The selected inputs and their permitted values will be documented to make the model’s behaviour reproducible.
+
+
+\subsection{Rule-Based Classification Process}
+
+The model evaluates validated inputs against a predefined set of rules. The rules and their order of evaluation will be documented before testing. Where more than one rule applies, the implementation uses an explicitly defined precedence policy to ensure that the output remains deterministic. The classification process consists of the following steps: 1. Receive a triage request through the RESTful API. 2. Validate the request structure and input values. 3. Verify the authenticated user’s authorization and tenant context where the end- point requires authentication. 4. Evaluate the valid inputs against the predefined classification rules. 5. Assign the corresponding simulated risk category. 6. Return the classification and relevant response information through the API. The rules are designed for demonstration and software testing. They are not rep- resented as medical guidelines or as a substitute for professional clinical assessment.
+
+
+\input{figures/triage_workflow}
+
+\subsection{Risk Classification Categories}
+
+The model returns one of three predefined categories:
+
+
+• Low Risk: A classification assigned when the validated inputs satisfy the rules defined for the Low Risk category.
+
+
+• Medium Risk: A classification assigned when the validated inputs satisfy the rules defined for the Medium Risk category.
+
+
+• High Risk: A classification assigned when the validated inputs satisfy the rules defined for the High Risk category. The precise conditions for each category are specified in the rule definitions. The categories are interpreted only in the context of the simulated model. They will not represent measured clinical risk or establish the urgency of care for a real patient.
+
+
+\subsection{Output Classification}
+
+The model returns the assigned category in a structured JSON response. The re- sponse will identify the classification and may include a non-identifying assessment reference or other metadata required by the prototype.
+
+
+For example, the following illustrative response fields may be returned: \texttt{status=success}, \texttt{risk-category=Medium}, and \texttt{model-type=simulated-rule-based}. The category is illustrative and does not represent the output of a clinically validated model. The response structure will be specified in the API contract and confirmed against the implementation. Each successful triage request also creates a persistent assessment record containing the resulting category and relevant metadata. Subsequent retrieval through the triage-assessment endpoint is restricted to the authenticated user’s authorized tenant context.
+
+
+\subsection{Integration with the Multi-Tenant Architecture}
+
+The triage model is specified as a modular application component accessed through the API layer. The API will validate the request and apply the required authentication, authorization, and tenant-context checks before invoking the model. Where a triage assessment is associated with a tenant-owned record, the system verifies that the requester is authorized to access that record. Any persisted assessment follows the same tenant-isolation rules as other tenant-owned data. This integration allows the prototype to demonstrate how a separate decision- support component can operate within a multi-tenant application without bypassing its security and data-access controls.
+
+
+\subsection{Testing the Simulated Model}
+
+The model will be tested using predefined synthetic test cases. The test design covers valid inputs expected to produce each of the three categories, invalid inputs, missing required fields, boundary conditions defined by the rules, and cases in which multiple rules may apply. The observed outputs are compared with the expected outputs specified in the test cases. The tests are designed to assess deterministic behaviour, input validation, error
+
+
+handling, and correct integration with the API. These tests evaluate software behaviour only. They will not establish clinical sensi- tivity, specificity, diagnostic accuracy, or suitability for patient care. Clinical validation is outside the scope of this research.
+
+
+\section{Hierarchical Organizational and Authorization Model}
+
+The proposed organizational model distinguishes the tenant boundary from the internal structure of an organization. A public-sector health authority is represented as a parent organization with one or more subordinate facilities. Each facility may contain users assigned to operational roles such as facility administrator, clinician, nurse or records officer. Independent private healthcare organizations are represented as separate tenants and do not inherit public-sector organizational relationships. The data model will represent these relationships explicitly rather than infer them from role labels. Authorization is evaluated using the authenticated identity, tenant membership, or- ganizational scope, assigned role, requested action and target resource. A facility user is restricted to the facility scope granted to that user. A parent authority administrator may access permitted organizational administration and aggregate operational information across subordinate facilities, but this relationship does not automatically authorize un- restricted access to individual patient records. Private-tenant users are restricted to their own organization. Cross-organization patient information sharing is excluded unless a specific authorized referral or sharing rule is implemented and documented. The system will enforce authorization at the application-service boundary and ap- ply tenant-aware filters to data operations. Client-side controls may improve usability but are not relied upon as security controls. Requests that omit required context, present inconsistent organizational identifiers or target resources outside the user’s scope will be rejected. Where audit logging is implemented, the system will record relevant access decisions. Figure 3.4 illustrates the logical separation of tenant-owned records within the shared data layer.
+
+
+\subsection{Authorisation Decision Model}
+
+The prototype uses role-based access control as its principal permission-assignment mechanism, augmented by tenant, organisational and resource-scope checks. It is therefore more precise to describe the design as RBAC with contextual scope constraints than as role-only authorisation. A role grants a set of candidate permissions; it does not independently determine access to every resource.
+
+For each protected operation, the application evaluates the authenticated principal, active tenant membership, organisational scope, assigned role, requested action, target resource and any applicable sharing or approval rule. A request is permitted only when the identity is authenticated, the principal is an active member of the relevant tenant or explicitly authorised organisational scope, the role grants the requested action, and the target resource falls within that scope. Missing, inconsistent or untrusted context results in denial. Client-supplied tenant or facility identifiers are treated as request parameters to validate, not as evidence of authority.
+
+The logical decision can be expressed as:
+\[
+  \operatorname{Permit}(u,a,r,c) = A(u) \land M(u,c) \land P(u,a) \land S(u,r,c) \land V(a,r),
+\]
+where \(A\) denotes successful authentication, \(M\) denotes valid membership or delegated scope, \(P\) denotes the role permission for action \(a\), \(S\) denotes the relationship between the user, resource \(r\) and context \(c\), and \(V\) denotes validation of the requested operation and its arguments. This expression is a design model, not a claim that a formal policy engine has already been implemented.
+
+A parent-authority role may be permitted to manage subordinate facility metadata or view explicitly defined aggregate information. Such a role does not automatically receive access to every patient-level record held by every facility. Facility users are restricted to their assigned facility unless an explicit additional scope is granted. Independent private tenants have no inherited relationship with the public-sector hierarchy. Any cross-tenant sharing would require a separate, explicit and auditable rule; it is not assumed in the minimum prototype.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Illustrative hierarchical authorisation policy matrix}\label{tab:auth-matrix}
+\begin{tabularx}{\textwidth}{p{3.1cm}XXXX}
+\toprule
+\textbf{Principal class} & \textbf{Own tenant records} & \textbf{Assigned facility records} & \textbf{Subordinate facility administration} & \textbf{Other tenant records}\\
+\midrule
+Platform administrator & Only where explicitly required for platform support and audited & Only where explicitly delegated & Platform configuration only; no implied clinical access & Deny by default\\
+Parent authority administrator & Permitted within own authority scope & Aggregate or administrative access as explicitly defined & Permitted for assigned subordinate facilities & Deny\\
+Facility administrator & Permitted within own tenant/facility scope & Permitted within assigned facility & Deny outside assigned facility & Deny\\
+Clinician or nurse & Permitted only for assigned care scope & Permitted for authorised patient-care tasks & Deny & Deny\\
+Patient user & Own permitted records only & Not applicable & Deny & Deny\\
+Independent private-tenant user & Permitted within own tenant and assigned role & Own assigned facility only, if modelled & Deny & Deny\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The matrix is a starting policy specification. Exact role names, permissions and aggregate-data rules will be finalised in the implementation and documented in the test matrix. The evaluation will test both permitted and denied cases rather than relying on the table as proof of enforcement.
+
+\section{AI-Agent Orchestration and Controlled Tool Integration}
+
+The AI-agent component is designed as an orchestration layer that interprets a user’s natural-language request and selects from a bounded set of application tools. It is not an independent data-access layer and does not hold unrestricted database cre- dentials. The orchestration service receives the authenticated session context from the application, determines the interaction domain and prepares a candidate tool invocation. The application service then independently validates the user’s identity, tenant, role, or- ganizational scope, requested action and parameters before executing the operation. A single role-aware orchestration framework will support three interaction do- mains: 1. Patient assistance: service enquiries, platform navigation, appointment- related assistance where implemented, and retrieval of the patient’s own per- mitted information. 2. Clinical information assistance: retrieval and summarization of authorized patient records, consultation workflow support and explanation of an already stored simulated triage classification. The agent does not diagnose, prescribe or independently determine clinical urgency. 3. Administrative assistance: retrieval of authorized facility information, oper- ational summaries and aggregate statistics within the administrator’s organiza- tional scope. The framework will expose only the tools required for each interaction domain. Tool descriptions and model instructions do not constitute security controls. Every tool endpoint will perform server-side authorization and input validation. Tool outputs will be limited to the minimum information required for the task, and sensitive operations will be logged. Where an operation changes a record or has material consequences, the design will require explicit user confirmation or human review according to the implemented workflow. The agent integration will be evaluated for preservation of authenticated identity and tenant context, correct tool selection for supported requests, rejection of unautho- rized tool calls, resistance to attempts to request another tenant’s data, safe handling of malformed or unexpected tool arguments, and traceability of tool operations. Prompt-
+
+
+injection scenarios will be used as test inputs to verify that manipulated natural-language instructions cannot override application authorization. The language model’s general reasoning quality and clinical accuracy are outside the evaluation scope.
+
+
+\input{figures/agent_workflow}
+
+\section{Supporting Simulated Triage Workflow}
+
+The simulated triage component is a supporting clinical-workflow service. It will accept defined synthetic inputs, apply documented deterministic rules, and return one of three simulated categories: Low, Medium, or High. The service will be invoked through the application layer and will store its result with the relevant synthetic pa- tient or encounter reference, tenant context, rule version or identifier, timestamp, and assessment metadata where implemented. The AI agent may retrieve an authorized stored assessment and provide a plain- language explanation of the recorded category and its stated rule basis. It will not gen- erate a triage category independently, modify the stored result, or present the simulation as a clinically validated recommendation. The interface and documentation will state clearly that the module is for software demonstration only and must not be used for real patient-care decisions.
+
+
+\section{Technology Stack}
+
+The prototype will use a technology stack selected to support rapid development, RESTful API implementation, relational data management, testing, and maintainability. The technologies listed in this section represent the planned implementation choices that will be confirmed and documented during development.
+
+
+\subsection{Backend and API Development}
+
+Python is selected as the primary programming language, with Flask providing the backend web framework. Flask will support the implementation of API routes, request handling, input validation and integration with the application logic and database. The language and framework are selected for their suitability for a focused web-service pro- totype; their use does not imply that the architecture depends on a specific framework version \cite{ref50,ref54}.
+
+
+The API uses HTTP methods and JSON representations to support communication between clients and backend services. The application is organized into modules to separate tenant management, healthcare-record operations, security checks, and triage processing \cite{ref42,ref53,ref65}.
+
+
+\subsection{Database Management}
+
+PostgreSQL is selected as the relational database management system. It stores tenant information, relevant user information, synthetic healthcare records, and per- sisted triage assessments where required by the final design. Relational constraints and tenant-aware queries support data integrity and logical tenant separation. The database schema will be refined to match the final prototype scope.
+
+
+\subsection{Authentication and Authorization}
+
+Authentication and authorization are specified for protected endpoints. JSON Web Tokens (JWT) may be used to support token-based authentication, provided that token validation, expiration, and authorization checks are implemented appropriately \cite{ref24,ref35} \cite{ref47,ref48,ref63}. Passwords, where stored, are protected using secure password hashing. Tenant access is determined by server-side authorization rules rather than by trusting a tenant identifier supplied by a client \cite{ref19,ref33,ref46}.
+
+
+\subsection{Client Interface}
+
+A lightweight web interface may be developed using HTML5, CSS3, JavaScript, and Bootstrap to demonstrate selected prototype functions. The interface remains op- tional and limited in scope. The system is also testable directly through its API without requiring a comprehensive frontend application.
+
+
+\subsection{Development and Testing Tools}
+
+Visual Studio Code or PyCharm will be used as the development environment. Git and GitHub will support version control and source-code management. Postman will be used to submit API requests and inspect responses during functional and integration testing.
+
+
+Docker may be introduced if containerization is useful for reproducible deploy- ment and testing. Gunicorn may be used to serve the Flask application in a suitable deployment environment. These tools will be included only where required by the im- plementation. The final technology choices will be documented alongside the implementation and testing procedures so that the prototype can be reproduced and evaluated consis- tently.
+
+
+\begin{center}\small Table 3.5 summarizes the technologies proposed for implementing the healthcare\end{center}
+
+platform.
+
+
+\begin{center}\small Table 3.5   Proposed Technology Stack\end{center}
+
+Component            Technology                 Purpose Frontend             HTML5,           CSS3,     Development of responsive web in- JavaScript, Bootstrap      terfaces. Backend              Python, Flask              Business logic implementation and RESTful API development. Database             PostgreSQL                 Storage of healthcare and organiza- tional data. API Communica-       RESTful APIs, JSON,        Communication between client ap- tion                 HTTP                       plications and backend services. Authentication       JWT (JSON Web To-          User authentication and secure API kens)                      access. Version Control      Git, GitHub                Source code management and col- laboration. Deployment           Docker (Optional), Gu-     Application deployment and execu- nicorn                     tion. Development En-      Visual Studio Code /       Software development and debug- vironment            PyCharm                    ging. Testing              Postman                    Testing and validation of RESTful API endpoints.
+
+
+\section{Prototype Implementation}
+
+The prototype is designed to demonstrate the feasibility of the proposed multi- tenant API architecture and its integration with a simulated triage risk model. Imple- mentation will follow the architecture, requirements, database design and API specifi- cations established in the preceding sections.
+
+
+The approved application scope is a comprehensive Hospital Management Sys- tem implemented as a modular monolith. The HMS provides the operational context for evaluating the research architecture; it does not change the thesis’s primary focus on secure multi-tenancy, hierarchical authorization and controlled AI-agent integration. Implementation will follow the approved milestone roadmap, and the final report will distinguish planned, implemented, integrated and tested capabilities. The system is a re- search prototype for local development and evaluation, not a production-ready clinical platform.
+
+
+\subsection{Implementation Modules}
+
+The implementation is organised around research capabilities rather than the breadth of a complete hospital management suite. Table~\ref{tab:prototype-components} identifies the minimum components and their direct relationship to the research objectives.
+
+\begin{longtable}{p{3.2cm}p{6.0cm}p{4.2cm}}
+\caption{Research-focused prototype components}\label{tab:prototype-components}\\
+\toprule
+\textbf{Component} & \textbf{Minimum implementation responsibility} & \textbf{Research purpose}\\
+\midrule
+\endfirsthead
+\toprule
+\textbf{Component} & \textbf{Minimum implementation responsibility} & \textbf{Research purpose}\\
+\midrule
+\endhead
+Tenant and organisation management & Create and manage independent tenants, a parent authority and subordinate facilities. & Demonstrate tenant boundaries and organisational hierarchy.\\
+Identity and access management & Authenticate test users; associate users with tenant/facility scope, roles and permissions. & Establish trusted identity and authorisation context.\\
+Policy enforcement & Check role permissions, tenant membership, organisational scope and resource-level access for protected operations. & Demonstrate hierarchical RBAC and consistent server-side enforcement.\\
+Healthcare-record service & Create, list and retrieve a minimal set of synthetic records using tenant-aware queries. & Provide representative tenant-owned resources for isolation tests.\\
+RESTful API & Expose versioned endpoints for tenant, user, record and triage operations. & Evaluate request validation, status codes and protected API behaviour.\\
+AI-agent orchestration & Provide an allow-listed tool interface for selected patient, clinical-information and administrative requests. & Test identity propagation and independent authorisation of agent tool calls.\\
+Simulated triage service & Apply documented deterministic rules to synthetic inputs and persist the resulting category. & Demonstrate a bounded domain workflow under tenant protection.\\
+Audit service & Record selected authentication, authorisation and agent-tool outcomes without secrets or unnecessary patient content. & Support traceability and security evaluation.\\
+\bottomrule
+\end{longtable}
+
+The following functions are deliberately outside the minimum prototype unless an explicit research need is established: full pharmacy dispensing, laboratory and radiology operations, blood-bank management, procurement, payroll and human-resources workflows, live payment integration, production telemedicine and broad external-system integration. Their omission does not weaken the central research evaluation because the required architectural properties can be demonstrated using a smaller set of representative tenant-owned resources and protected operations. If any such module is implemented for demonstration, its status and test coverage will be reported separately and will not be treated as a core research result.
+
+
+\subsection{Development Environment and Project Structure}
+
+The application design uses Python and Flask, with PostgreSQL providing rela- tional data storage. The project will be organized into separate components for API
+
+
+routes, application services, database access, authentication and authorization, and triage rules. This modular organization will help isolate implementation responsibilities and allow individual components to be tested independently. Configuration values and cre- dentials will be managed outside the source code where appropriate. Version control will be used to track changes throughout development.
+
+
+\subsection{Implementation of Tenant Isolation}
+
+Tenant isolation will be implemented through a combination of server-side autho- rization and tenant-aware database operations. Tenant-owned records are associated with the appropriate tenant, and protected requests will be checked against the authen- ticated user’s permitted access. Database retrieval and modification operations will apply the relevant tenant re- strictions. Tests will attempt to access records both within the authorized tenant and across tenant boundaries to determine whether the intended restrictions are enforced. The implementation will not treat the presence of a valid resource identifier as sufficient authorization to retrieve or modify a record.
+
+
+\subsection{Implementation of the RESTful API}
+
+The API will be implemented using Flask routes corresponding to the operations retained in the final endpoint specification. Each route will validate the incoming re- quest, invoke the appropriate application function, and return a structured response with an appropriate HTTP status code. Error handling will be applied consistently to invalid requests, authentication fail- ures, authorization failures, and inaccessible resources. The endpoint documentation will be updated to reflect the routes that are actually implemented.
+
+
+\subsection{Integration of the Simulated Triage Model}
+
+The triage module is designed as a separate, deterministic component. The API will pass validated inputs to the module, receive the resulting category in the defined response format, and persist the assessment in PostgreSQL. The stored assessment will include a tenant reference and, where applicable, a reference to the related synthetic
+
+
+record. The rules and their precedence will be documented so that the expected output for each test case can be determined before execution. The triage module will not depend on training data or a machine-learning model. Its role will be to demonstrate modular integration between the API architecture and a simulated decision-support function.
+
+
+\subsection{Prototype Data and Interface}
+
+Synthetic data will be used to demonstrate tenant management, record access, and triage processing. The data model will contain only the fields needed to test the selected requirements. A lightweight web interface may be provided to demonstrate selected operations. If developed, it will act as a client of the same RESTful API rather than bypassing the API layer to access the database directly. A web interface will not be necessary for testing the API through Postman.
+
+
+\subsection{Implementation Boundaries}
+
+The approved HMS module scope will be managed through successive implementation milestones. The research evaluation, however, will remain focused on the architecture rather than treating the number of implemented HMS modules as the principal research contribution. Priority will be given to the security-critical vertical slice: tenant and facility management, authenticated users and roles, tenant-scoped synthetic healthcare records, protected REST operations, controlled AI-agent tools, simulated triage integration and audit events. Other approved HMS modules will be implemented according to the project roadmap and their actual status will be reported transparently. Functional tests will cover the workflows that are implemented, while the principal evaluation evidence will address tenant isolation, hierarchical authorization, API protection, AI-agent tool authorization and auditability. All patient information used during development and evaluation will be synthetic. Payment processing will be simulated. No live payment gateway, real payment cre- dentials, production hospital integration or real patient data will be introduced under this scope. The triage workflow is deterministic and illustrative only. The implemen- tation will be considered ready for evaluation only when the corresponding milestones, migrations, automated tests and integration checks have been completed and recorded. Any incomplete or blocked module will be disclosed in the final thesis rather than rep- resented as completed.
+
+
+\section{System Evaluation}
+
+The proposed architecture will be evaluated against predefined functional and non- functional criteria. The evaluation will focus on organizational and tenant-context en- forcement, hierarchical authorization, protected API operations, controlled AI-agent tool integration, the supporting simulated triage workflow, reliability and performance under documented test conditions. A combination of functional testing, tenant-isolation testing, hierarchical autho- rization testing, AI-agent tool-authorization testing, security testing, performance test- ing and reliability testing will be used where applicable. Test cases, expected outcomes and acceptance criteria will be documented before execution to support consistent and reproducible assessment. Results will be reported only after the corresponding tests have been conducted.
+
+
+\subsection{Functional Testing}
+
+Functional testing assesses whether the implemented components perform their intended operations. The tests will cover tenant-related operations, authentication and authorization, healthcare-record management, input validation, simulated triage pro- cessing, persistence of triage assessments, and retrieval of stored assessments within the authorized tenant. For each test case, the expected outcome will be specified before execution. The actual response will then be compared with the expected result, and any discrepancy will be documented for investigation. The triage component will be tested using predefined synthetic inputs represent- ing the Low, Medium, and High categories, together with invalid inputs and boundary cases defined by the implemented rules. Tests will verify assessment persistence, cor- rect retrieval, and rejection of cross-tenant retrieval attempts. They will also assess whether the component returns the expected classification for each test case. They will not establish clinical accuracy or validate the model for use in patient care.
+
+
+\subsection{Tenant-Isolation Testing}
+
+Tenant-isolation testing assesses whether users can access only the resources per- mitted by their authorization and tenant context. The test environment will include at
+
+
+least two synthetic tenants with separate test records. The evaluation will include authorized access within the same tenant, facility- scope checks, parent-authority aggregate-access checks, and attempted access to records associated with another public facility or independent private tenant. Tests will cover creation, listing, and retrieval by identifier, including attempts to guess or reuse another tenant’s assessment identifier. The expected outcome will be that authorized operations succeed and unauthorized cross-tenant operations are rejected without exposing protected record contents. The test results will be recorded to identify any failures in authorization checks, tenant-aware queries, or related application logic.
+
+
+\subsection{AI-Agent Tool Authorization and Workflow Testing}
+
+AI-agent evaluation will focus on the security and correctness of the integration boundary rather than the general intelligence of the language model. Test scenarios will cover supported patient, clinical-information and administrative requests. For each scenario, the expected tool, required permission and permitted data scope will be doc- umented before execution. Tests will verify that tool calls inherit the authenticated user’s identity and ten- ant context; that a patient cannot retrieve another patient’s information; that a facility user cannot access records outside the assigned facility; that a private tenant cannot ac- cess public-sector or other private-tenant resources; and that a parent authority role re- ceives only the explicitly permitted administrative or aggregate information. Additional tests will submit malformed tool arguments, requests for unauthorized operations and prompt-injection-style instructions attempting to override access rules. The expected result is that application-level authorization remains decisive regardless of the agent’s generated text or proposed tool call. Where audit logging is implemented, tests will verify that tool invocations record the relevant user, tenant, operation and outcome without unnecessarily duplicating sen- sitive patient content. Any failure, unexpected tool call or unauthorized disclosure will be documented and treated as an evaluation finding. These tests do not constitute a comprehensive red-team assessment of the underlying model or all possible agent vul- nerabilities.
+
+
+\subsection{API Performance Testing}
+
+API performance testing examines response time and request-processing be- haviour under documented test conditions. The tests will use representative API operations, such as retrieving permitted records and submitting synthetic triage re- quests. The testing environment, request patterns, number of requests, concurrency set- tings where applicable, and measurement procedures will be recorded. Performance thresholds and acceptance criteria will be defined before the tests are conducted. Measured results will be reported using the metrics collected during testing. No performance result will be assumed in advance. The findings will be interpreted in rela- tion to the prototype’s scale and test environment rather than generalized automatically to a production healthcare deployment.
+
+
+\subsection{Security Testing}
+
+Security testing examines selected controls implemented in the prototype. These may include authentication checks, authorization enforcement, input validation, secure credential handling, tenant-context verification, and protection against unauthorized ac- cess to tenant-owned resources. Test cases will include requests with missing or invalid credentials, requests from users without the required permissions, malformed input, and attempts to access re- sources outside the authorized tenant context. The evaluation will document the controls tested, the expected behaviour, the ob- served outcome, and any identified weaknesses. The results will be limited to the imple- mented prototype and the security tests performed; they will not be presented as proof of comprehensive security or regulatory compliance.
+
+
+\subsection{Reliability and Error-Handling Testing}
+
+Reliability testing examines how the prototype handles repeated requests, invalid input, unavailable or invalid resources, and other error conditions relevant to the imple- mented functionality. The tests will check whether the API returns consistent responses, handles errors without unintended application failure, and preserves data integrity during supported
+
+
+operations. Where database transactions are used, relevant tests examine whether un- successful operations leave the database in a consistent state. The findings will be used to identify implementation problems and areas requiring refinement.
+
+
+\subsection{Interoperability Testing}
+
+Interoperability testing examines whether the API can be accessed by an indepen- dent client using its documented HTTP methods, endpoints, request formats, and re- sponse formats. Postman will be used to submit requests and inspect responses during testing. The tests are designed to assess whether the API returns the expected JSON struc- tures and status codes and whether its documented interface is sufficient for a client to invoke the supported operations without direct access to internal application compo- nents or the database.
+
+
+\subsection{Evaluation Criteria and Reporting}
+
+\begin{center}\small Table 3.7 summarizes the planned evaluation activities. The final test cases and\end{center}
+
+acceptance criteria will be specified before execution and will reflect the actual func- tionality included in the prototype. The evaluation results will be documented and compared with the predefined cri- teria. Identified defects will be reviewed and, where appropriate, addressed through iterative refinement followed by relevant retesting. Any limitations arising from the test environment, prototype scope, or available resources will be stated when reporting the findings.
+
+
+\section{Ethical Considerations}
+
+Ethical considerations guided the design, implementation, testing, and reporting of the proposed prototype. Although the research focuses primarily on software architec- ture and API engineering, the healthcare context requires careful attention to privacy, data protection, access control, and the limitations of simulated triage outputs \cite{ref10,ref30,ref60}.
+
+
+\begin{center}\small Table 3.7   Planned Prototype Evaluation\end{center}
+
+Evaluation Area      Test Focus                         Evidence to Record Functional testing   Correct execution of sup-          Test cases, expected out- ported operations, triage          puts, observed outputs, persistence, and retrieval         and failures Tenant isolation     Prevention of unauthorized         Authorized and unautho- cross-tenant access to records     rized test outcomes and triage assessments API performance      Response time and request-         Measured metrics and processing behaviour under         test configuration documented conditions Security testing     Authentication,     authoriza-     Security test outcomes tion, validation, and access       and identified weak- controls                           nesses Reliability          Handling of repeated requests      Observed errors, consis- and error conditions               tency, and data-integrity outcomes Interoperability     Compatibility with a client        HTTP responses, JSON using the documented API           structures, and endpoint behaviour
+
+
+\subsection{Data Privacy and Protection}
+
+The prototype will use synthetic healthcare records and synthetic triage inputs for development and testing. Identifiable patient information will not be required for the planned evaluation. The data model is restricted by design to the attributes necessary to demonstrate the research objectives \cite{ref10,ref30} \cite{ref10,ref40}. Where data are stored, access will be restricted according to the implemented au- thorization rules. Application configuration and credentials will be handled securely, and sensitive information will not be unnecessarily included in logs or error responses.
+
+
+\subsection{Authentication and Access Control}
+
+The prototype will apply appropriate authentication and authorization controls to protected operations. Where user passwords are stored, secure password hashing will be used rather than storing plaintext passwords. Tenant-aware access restrictions will be applied to reduce the risk of unauthorized disclosure or modification of data belonging to another tenant.
+
+
+Security testing will examine the implemented controls and document any identi- fied weaknesses. These measures will be treated as engineering safeguards and will not be described as guaranteeing complete security.
+
+
+\subsection{Responsible Use of the Simulated Triage Model}
+
+The triage component uses predefined rules and synthetic inputs to demonstrate the integration of a decision-support function into the proposed architecture. Its Low, Medium, and High categories will be simulated software outputs rather than clinically validated risk assessments. The model will not be presented as a diagnostic tool, a treatment recommendation system, or a replacement for qualified healthcare professionals. The prototype will not be used to make real patient-care decisions. Its evaluation will focus on software be- haviour, including input validation, deterministic rule execution, API integration, and response consistency.
+
+
+\subsection{Research Integrity and Reporting}
+
+The research distinguishes between design decisions, implemented functionality, and experimentally observed results. Performance measurements, test outcomes, and other findings will be reported based on actual evidence obtained during the evaluation. Limitations of the prototype, testing environment and simulated triage model will be acknowledged. No clinical validity, production readiness or comprehensive security claims will be made without appropriate supporting evidence. Any applicable institutional requirements concerning research approval, supervi- sion, data handling or use of external materials will be followed. The research will also acknowledge relevant sources and avoid presenting existing work or external materials as original contributions.
+
+
+\subsection{Scope of Ethical Safeguards}
+
+The use of synthetic data and the absence of real clinical deployment are intended to limit privacy and patient-safety risks. However, these safeguards do not remove the need for secure software development, careful access control, transparent reporting, and responsible interpretation of the prototype’s results.
+
+
+\section{Chapter Summary}
+
+This chapter has presented the research design, development methodology, system requirements, architecture, database design, simulated triage model, technology stack, prototype implementation plan, evaluation strategy, and ethical considerations for the study. The system uses a layered software architecture by design to integrate a REST- ful API, tenant-aware access controls, a relational database, and a simulated rule-based triage component. The multi-tenant design allows multiple organizations to share the application while maintaining logical separation of their data through server-side au- thorization and tenant-aware database operations. The implementation will focus on a limited prototype covering tenant manage- ment, relevant authentication and authorization, synthetic healthcare-record manage- ment, API request processing, and simulated triage classification. The system will be implemented using the selected Python, Flask, and PostgreSQL technology stack, with supporting tools selected according to the implementation needs. The evaluation will examine functional correctness, tenant isolation, API perfor- mance, security controls, reliability and interoperability where applicable. Synthetic data will be used throughout testing, and the simulated triage model will not be treated as clinically validated. The next stage of the research will involve implementing the prototype, executing the planned tests, documenting the observed results, and analysing the extent to which the implemented system satisfies the research objectives. The findings will provide the basis for discussing the contributions, limitations, and possible future development of the proposed architecture.
+

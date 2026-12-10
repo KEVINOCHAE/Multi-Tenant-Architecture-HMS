@@ -1,0 +1,12 @@
+\begin{figure}[htbp]\centering
+\begin{tikzpicture}[node distance=8mm and 12mm,box/.style={draw,rounded corners,align=center,minimum width=4cm,minimum height=9mm},arr/.style={-{Latex},thick}]
+\node[box,fill=blue!8] (public) {Public Health Authority\\\textbf{Parent organisation}};
+\node[box,below left=of public] (f1) {Public Facility A\\Tenant/facility scope};
+\node[box,below right=of public] (f2) {Public Facility B\\Tenant/facility scope};
+\node[box,below=22mm of public, xshift=6.1cm,fill=green!8] (private) {Independent Private Hospital\\\textbf{Separate tenant}};
+\draw[arr] (public) -- (f1); \draw[arr] (public) -- (f2);
+\node[below=8mm of f1,align=center,font=\footnotesize] {Parent access is explicit\\and policy-limited};
+\node[below=8mm of f2,align=center,font=\footnotesize] {No automatic access\\to other facilities' records};
+\node[below=8mm of private,align=center,font=\footnotesize] {No inherited relationship\\with public authority};
+\end{tikzpicture}
+\caption{Illustrative organisational hierarchy and independent tenant boundary.}\label{fig:tenant-model}\end{figure}
